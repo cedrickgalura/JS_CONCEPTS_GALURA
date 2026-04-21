@@ -1,0 +1,36 @@
+<nav style="margin-bottom: 20px; padding: 10px; background: #f0f0f0; border: 1px solid #ccc; border-radius: 8px;">
+    <button onclick="location.href='hobby.html'">Hobby List</button>
+    <button onclick="location.href='bible.html'">Bible Verse</button>
+    <button onclick="location.href='login.html'">Login System</button>
+</nav>
+
+<div style="max-width: 350px; padding: 20px; border: 1px solid #ccc; border-radius: 5px;">
+    <h3>System Login</h3>
+    <label>Username:</label><br>
+    <input type="text" id="username" placeholder="Enter username"><br><br>
+    
+    <label>Password:</label><br>
+    <input type="password" id="password" placeholder="Enter password"><br><br>
+    
+    <button onclick="validateLogin()" style="padding: 10px 20px; cursor: pointer;">Submit</button>
+</div>
+
+<script>
+    function validateLogin() {
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+        
+        const hasUpper = /[A-Z]/.test(pass);
+        const hasLower = /[a-z]/.test(pass);
+        const isLong = pass.length > 8;
+
+        if (isLong && hasUpper && hasLower) {
+            alert("Welcome " + user);
+            console.log("LOGIN SUCCESS: User '" + user + "' authenticated.");
+        } else {
+            alert("Password should be more than 8 characters and contain both uppercase and lowercase characters.");
+            console.warn("LOGIN FAILED: Improper password criteria for '" + user + "'");
+            console.log("Attempted Input Recorded: " + pass);
+        }
+    }
+</script>

@@ -1,0 +1,57 @@
+<nav style="margin-bottom: 20px; padding: 10px; background: #f0f0f0; border: 1px solid #ccc; border-radius: 8px;">
+    <button onclick="location.href='hobby.html'">Hobby List</button>
+    <button onclick="location.href='bible.html'">Bible Verse</button>
+    <button onclick="location.href='login.html'">Login System</button>
+</nav>
+
+<div id="banner" style="background-color: #fff9c4; border: 5px solid black; padding: 20px; width: 80%; margin-bottom: 20px;">
+    <h1 id="header">Hi there! I'm Cedrick Rhoan.</h1>
+    
+    <ul id="hobby-list">
+        <li>Travel to Norway</li>
+        <li>Master Full-Stack Development</li>
+        <li>Learn to play the piano</li>
+    </ul>
+</div>
+
+<div style="margin-bottom: 15px;">
+    <label for="new-item-input">Add New:</label>
+    <input type="text" id="new-item-input" placeholder="Enter new hobby item">
+</div>
+
+<div style="display: flex; gap: 10px;">
+    <button id="add-btn" style="padding: 15px; cursor: pointer;">Add new item on the list</button>
+    <button id="font-btn" style="padding: 15px; cursor: pointer;">Change font family</button>
+    <button id="bold-btn" style="padding: 15px; cursor: pointer;">Make items bold</button>
+</div>
+
+<script>
+    const hobbyList = document.getElementById('hobby-list');
+    const itemInput = document.getElementById('new-item-input');
+    const addBtn = document.getElementById('add-btn');
+    const fontBtn = document.getElementById('font-btn');
+    const boldBtn = document.getElementById('bold-btn');
+
+    // Add new item logic
+    addBtn.addEventListener('click', function() {
+        const newItemText = itemInput.value;
+        if (newItemText.trim() !== "") {
+            const li = document.createElement('li');
+            li.textContent = newItemText;
+            hobbyList.appendChild(li);
+            itemInput.value = ""; 
+        } else {
+            alert("Please enter an item!");
+        }
+    });
+
+    // Font family toggle logic
+    fontBtn.addEventListener('click', function() {
+        hobbyList.style.fontFamily = (hobbyList.style.fontFamily === "serif") ? "sans-serif" : "serif";
+    });
+
+    // Bold toggle logic
+    boldBtn.addEventListener('click', function() {
+        hobbyList.style.fontWeight = (hobbyList.style.fontWeight === "bold") ? "normal" : "bold";
+    });
+</script>
